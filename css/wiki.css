@@ -1,0 +1,331 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --osu-orange: #D73F09;
+    --bright-orange: #FF6800;
+    --dark-background: #10151C;
+    --sidebar-background: #0C151C;
+    --card-background: #182129;
+    --border-color: #39434D;
+    --white: #FFFFFF;
+    --muted-text: #CCCCCC;
+
+}
+
+body { 
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--dark-background);
+    color: var(--white);
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wiki-header {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 35px;
+    background: #0A1219;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.osu-brand {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.brand-divider {
+    width: 2px;
+    height: 55px;
+    background: #CCCCCC;
+}
+
+.shield-icon {
+    width: 55px;
+    height: 55px;
+    color: var(--bright-orange);
+    flex-shrink: 0;
+}
+
+.ortsoc-brand h1 {
+    font-size: 30px;
+    color: var(--bright-orange);
+    margin: 0;
+}
+
+.ortsoc-brand p {
+    font-size: 16px;
+    margin: 3px 0 0;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-menu a {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.user-menu a:hover {
+    border-color: var(--bright-orange);
+}
+
+.wiki-layout {
+    display: flex;
+    min-height: calc(100vh - 90px);
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 25px 15px;
+    background: var(--sidebar-background);
+    border-right: 2px solid var(--border-color);
+}
+
+.nav-link {
+    display: block;
+    padding: 15px 20px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--osu-orange);
+}
+
+.rotation-menu {
+    margin-bottom: 12px;
+}
+
+.rotation-menu summary {
+    padding: 15px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.rotation-menu a {
+    display: block;
+    padding: 12px 30px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+}
+
+.roation-menu a:hover, .rotation-menu a.active {
+    background: var(--osu-orange);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 50px;
+
+    background: linear-gradient(180deg, #151C23, #252E37);
+
+}
+
+.page-title {
+    font-size: 42px;
+    margin: 0 0 12px;
+}
+
+.page-description {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted-text);
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    color: var(--muted-text);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.breadcrumb a:hover {
+    color: var(--bright-orange);
+}
+
+.selection-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.selection-grid .rotation-card {
+    width: calc((100% - 50px) / 3);
+    min-height: 230px;
+}
+
+.rotation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    text-align: center;
+
+    background: linear-gradient(135deg, #263039, #161D24);
+
+    border: 2px solid var(--bright-orange);
+    border-radius: 18px;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+.rotation-card:hover {
+    transform: translateY(-px);
+    box-shadow: 0 0 20px #FF680033;
+    background: #303A44;
+}
+
+.rotation-card:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.card-icon {
+    display: block;
+    font-size: 52px;
+    color: var(--bright-orange);
+    margin-bottom: 15px;
+}
+
+.rotation-card h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.rotation-card p {
+    color: var(--muted-text);
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* ==================================
+   INDIVIDUAL ROTATION PAGES
+   ================================== */
+
+.rotation-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.rotation-heading h1 {
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.rotation-heading p {
+    font-size: 18px;
+    color: var(--muted-text);
+    margin: 0;
+}
+
+.heading-icon {
+    font-size: 60px;
+    color: var(--bright-orange);
+}
+
+.rotation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.rotation-grid .rotation-card {
+    min-height: 180px;
+}
+
+.rotation-grid .rotation-card h2 {
+    font-size: 22px;
+}
+
+@media (max-width: 1100px) {
+
+    .selection-grid .rotation-card {
+        width: calc((100% - 25px) / 2);
+    }
+
+    .rotation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+}
+
+@media (max-width: 700px) {
+    .wiki-header {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .header-brand {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .wiki-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .selection-grid .rotation-card {
+        width: 100%;
+    }
+
+    .rotation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: 30px;
+    }
+
+    .rotation-headiong h1 {
+        font-size: 26px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}

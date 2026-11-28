@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORTSOC WIK | Login PageI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <main class="login-page">
+
+    <!-- LEFT SIDE: UNIVERSITY BRANDING -->
+
+    <section class="branding">
+
+        <div class="osu-brand">
+            <h2>Oregon State<br>University</h2>
+        </div>
+
+        <div class="brand-divider"></div>
+
+        <div class="ortsoc-brand"></div>
+
+            <svg class="shield-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+               <path d="M12 2L3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2z"/>
+
+               <path d="m8 12 3 3 5-6"/>
+            </svg>
+
+            <div>
+                <h1>ORTSOC</h1>
+                <p>Wikipedia /<br>Information Pahe</p>
+            </div>
+
+    </section>
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+    <section class="login-container">
+
+        <svg class="lock-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+            <rect x="4" y="11" width="16" height="11" rx="2"/>
+
+            <path d="M8 11V6a4 4 0 0 1 8 0v5"/>
+        </svg>
+
+        <h1>ORTSOC Login</h1>
+
+        <p class="login-description">
+            Access the ORTSOC Wiki and Rotation Resources  (ORTSOC STUDENTS ONLY!)
+        </p>
+
+        <form id="login-form">
+            <label for="username">OSU Email</label>
+
+            <input type="email" id="username" placeholder="username@oregonstate.edy" required>
+
+            <label for="password">Password</label>
+
+            <div class="password-container">
+                <input type="password" id="password" placeholder="Password" required>
+
+                <button type="button" id="toggle-password" Show>
+
+                </button>
+            </div>
+
+            <button type="submit" class="login-button">Login</button>
+        </form>
+
+        <p id="ogin-message" role="status"></p>
+
+        <p class="access-message">
+            Need Access? Contact an ORTSOC lead.
+        </p>
+
+        <small class="demo-notice">
+            Development prototype - use dummy credentials only.
+        </small>
+    </section>
+
+    </main>
+
+</body>
+</html>
