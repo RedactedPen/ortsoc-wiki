@@ -2,75 +2,185 @@
 title: NSM
 description: 
 published: true
-date: 2026-12-03T15:49:31.645Z
+date: 2026-12-03T15:49:42.126Z
 tags: 
 editor: ckeditor
 dateCreated: 2026-12-01T03:12:25.765Z
 -->
 
-<div class="ortsoc-content">
-
-    <div class="breadcrumb">
-
-        <a href="/en/Rotations">Rotations</a>&gt; NSM
-        <a href="/en/Rotations/NSM">NSM</a> &gt; Tools &amp; Setup
-    </div>
-
-    <div class="rotation-heading">
-
-        <span class="heading-icon">▣</span>
-
-        <div>
-
-            <h1>NSM - Network Security Monitoring</h1>
-
-            <P>Resources, guides, and documentation for the NSM rotation.</P>
-        </div>
-
-    </div>
-
-    <div class="rotation-grid">
-
-        <a href="#" class="rotation-card">
-
-            <span class="card-icon">▤</span>
-
-            <span class="card-title">Rotation Overview</span>
-        </a>
-
-        <a href="#" class="rotation-card">
-            <span class="card-icon">⚒</span>
-
-            
-            <span class="card-title"> Tools &amp; Setup</span>
-        </a>
-
-        <a href="#" class="rotation-card">
-
-            <span class="card-icon">♧</span>
-          
-            <span class="card-title">Workflows &amp; Procedures</span>
-        </a>
-
-        <a href="#" class="rotation-card">
-
-            <span class="card-icon">⚠</span>
-          
-            <span class="card-title">Common Alerts</span>
-        </a>
-
-        <a href="#" class="rotation-card">
-
-            <span class="card-icon">▷</span>
-          
-            <span class="card-title">Guides &amp; Tutorials</span>
-        </a>
-
-        <a href="#" class="rotation-card">
-
-            <span class="card-icon">▱</span>
-
-            <span class="card-title">Resources</span>
-        </a>
-    </div>
-</div>
+<p><a href="/en/Rotations">Rotations</a>&gt; NSM <a href="/en/Rotations/NSM">NSM</a> &gt; Tools &amp; Setup</p>
+<p>▣</p>
+<h1>NSM - Network Security Monitoring</h1>
+<p>Resources, guides, and documentation for the NSM rotation.</p>
+<p><strong>Network Security Monitoring &amp; Incident Response (NSM)</strong></p>
+<p><strong>Summary</strong></p>
+<p><strong>Network Security Monitoring (NSM) &amp; Incident Response</strong> rotation serves as the frontline defense of ORTSOC. In this rotation, students monitor, analyze, investigate, and report on real-time security events and incidents across underserved public, educational, and non-profit client networks. Applying core networking and cybersecurity concepts alongside ORTSOC-specific playbooks, analysts triage alerts using <strong>Kibana</strong> (visualizing <strong>Zeek</strong> and <strong>Suricata</strong> logs), document investigations in <strong>RTIR</strong> (Request Tracker for Incident Response), collaborate across teams (such as submitting false-positive tuning requests to Security Engineering or receiving threat intel from Threat Intelligence), and notify clients of verified threats. Depending on alert severity, analysts work either independently or in coordinated response groups.</p>
+<p><strong>Official Requirements</strong></p>
+<ul>
+  <li>Monitor, analyze, and investigate suspicious logs and alerts.</li>
+  <li>Categorize the severity and classification of an event or incident.</li>
+  <li>Respond and take appropriate remediation actions based on severity.</li>
+  <li>Communicate professionally with ORTSOC students, mentors, and clients regarding active investigations.</li>
+  <li>Create, maintain, and follow ORTSOC-specific playbooks, policies, and procedures.</li>
+  <li>Compose, update, and hand off tickets in RTIR for suspicious events.</li>
+  <li>Document investigation findings, client communications, and post-incident reports.</li>
+</ul>
+<p><strong>Assigned Mentors</strong></p>
+<ul>
+  <li><strong>Dustin Brewer</strong> — Associate Professor of Practice (Network Security Monitoring &amp; Incident Response)</li>
+  <li><strong>Dave Nevin</strong> — Associate Professor of Practice, Director &amp; Co-Founder (Incident Response, Policies &amp; Procedures, SecOps Management)</li>
+</ul>
+<p><strong>Tips and Advice</strong></p>
+<ul>
+  <li><strong>Master the oyuai. Namespace Prefix:</strong> When filtering logs in Kibana for a specific client using KQL, you must include the oyuai. prefix (e.g., data_stream.namespace: "oyuai.malheur"). Searching for the client name alone will not return results. Alternatively, switch the <strong>Data View</strong> dropdown in the top-left corner of Discover directly to the client's name.&nbsp;</li>
+  <li><strong>Group Alerts by Rule Name:</strong> On the Kibana Alerts page, set <strong>Group alerts by</strong> to Rule name. This prevents alert fatigue by collapsing dozens of identical triggers (such as repeated Large Transfers of Data (1 GB+) alerts) into single actionable groups.&nbsp;</li>
+  <li><strong>Check "Surrounding Documents" for Context:</strong> When investigating a suspicious log in Kibana Discover, expand the document and select <strong>Surrounding documents</strong> to view the 5 logs immediately preceding the event, helping you establish a baseline of activity.&nbsp;</li>
+  <li><strong>Follow the "Who, What, When, How" Rule in RTIR:</strong> Every ticket body must clearly document timestamps (When), IPs/MACs/URLs/hostnames (Who), ports/protocols/traffic direction (How), and external threat intelligence research such as AbuseIPDB lookups (What).&nbsp;</li>
+  <li><strong>Update Status Before Leaving Shift:</strong> When you create a ticket in RTIR, its status starts as new. If the investigation is still ongoing when your shift ends, you <strong>must</strong> change the status to open and post a structured handoff in #nsm-handoffs.&nbsp;</li>
+  <li><strong>Keep Friday Debriefs Blameless:</strong> When writing the <i>Post-Incident Activity</i> section of an Incident Response Report for Friday class discussions, focus strictly on process, detection, and playbook improvements—never blame individual analysts or clients.</li>
+</ul>
+<p><strong>Resources &amp; Portals</strong></p>
+<ul>
+  <li><strong>Kibana (SIEM &amp; Log Analysis):</strong> [https://kibana.ortsoc.oregonstate.edu](https://kibana.ortsoc.oregonstate.edu) (Login with ONID; initial default password: changeme; select the <strong>Analysts</strong> space upon login)&nbsp;</li>
+  <li><strong>RTIR (Ticketing System):</strong> https://ticketing.ortsoc.oregonstate.edu (Login with ONID@ortsoc.oregonstate.edu and FreeIPA password)&nbsp;</li>
+  <li><strong>Client Repository (Nextcloud):</strong> https://nextcloud.ortsoc.oregonstate.edu <i>(Navigate to <strong>Collectives</strong> in the top-center toolbar to claim clients and view network/sensor info)</i></li>
+  <li><strong>Query Language References:</strong>
+    <ul>
+      <li><a href="https://www.elastic.co/guide/en/kibana/current/kuery-query.html"><u>Kibana Query Language (KQL) Official Documentation</u></a></li>
+      <li><a href="https://dattell.com/data-architecture-blog/how-to-query-elasticsearch-in-kibana/"><u>How to Query Elasticsearch in Kibana (Lucene &amp; KQL)</u></a></li>
+    </ul>
+  </li>
+</ul>
+<p><strong>Standard Operating Procedures &amp; How-To's</strong></p>
+<p><strong>1. Daily Shift Checklist &amp; Handoff Procedure</strong></p>
+<ol>
+  <li><strong>Claim a Client:</strong> Open Nextcloud (nextcloud.ortsoc.oregonstate.edu) → click <strong>Collectives</strong> → claim an unassigned client for active monitoring.</li>
+  <li><strong>Verify Sensor Health:</strong> Confirm all Zeek/Suricata sensors for your client are actively ingesting logs in Kibana.</li>
+  <li><strong>Review Shift Handoffs:</strong> Check the #nsm-handoffs Slack channel for active investigations, recent false positives, or high-volume scanning notes from the previous shift.</li>
+  <li><strong>Prioritize Open Tickets:</strong> Log into RTIR and continue working any open tickets for your client before triaging new alerts.</li>
+  <li><strong>Review Recently Resolved Tickets:</strong> Check recently closed tickets to stay aware of known benign activity or newly added rule exceptions.</li>
+  <li><strong>Triage Open Alerts:</strong> Navigate to Kibana → <strong>Security → Alerts</strong>, filter for status: open, and investigate suspicious triggers.&nbsp;</li>
+  <li><strong>Proactive Threat Hunting:</strong> Use Kibana <strong>Discover</strong> and <strong>Dashboards</strong> to hunt for anomalous connections, unusual ports, or unalerted suspicious behavior.&nbsp;</li>
+  <li><strong>Shift Close-Out (15 Minutes Prior to Departure):</strong>
+    <ul>
+      <li>Change any unresolved RTIR tickets from new to open.&nbsp;</li>
+      <li>Post a summary in #nsm-handoffs covering:<ul>
+          <li><strong>Open Tickets:</strong> Ticket #, current progress, and next steps.</li>
+          <li><strong>Closed Tickets:</strong> Findings and final disposition (False Positive, Benign Positive, True Positive).</li>
+          <li><strong>Notable Activity:</strong> High-volume anomalies (e.g., <i>"300k+ alerts related to scanning from 185.0.0.0/8"</i>).</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ol>
+<p><strong>2. Event Categorization &amp; Severity Matrix</strong></p>
+<p>Use these standard definitions when classifying findings in RTIR tickets and client communications:</p>
+<figure class="table" style="float:left;">
+  <table style="border-bottom:none;border-left:none;border-right:none;border-top:none;">
+    <tbody>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Classification</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Definition</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>ORTSOC Examples</strong></td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Event</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Any observable occurrence in a system or network.</td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">File moved, USB plugged in, user clicking an icon.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Security Event</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">An occurrence indicating a possible breach of security policy, failure of controls, or unknown security-relevant state.</td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Failed SSH login attempt; unauthorized sudo attempt.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Security Incident</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">A violation or imminent threat of violation of computer security policies, acceptable use policies, or standard practices.</td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Brute-force attack on a login portal; malicious email attachment executed; ransomware deployment.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Data Breach</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Loss of control, compromise, or unauthorized access/disclosure of sensitive information (e.g., PII).</td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Unauthorized actor accesses a host with proprietary/PII data and exfiltrates a copy.</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+<figure class="table" style="float:left;">
+  <table style="border-bottom:none;border-left:none;border-right:none;border-top:none;">
+    <tbody>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Severity Level</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Operational Impact</strong></td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Low</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Unlikely to affect operations.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Medium</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">May affect operations.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>High</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Likely to result in demonstrable impact to operations.</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;"><strong>Critical / Extreme</strong></td>
+        <td style="border-bottom:0.50000025pt solid #9a9a9a;border-left:0.50000025pt solid #9a9a9a;border-right:0.50000025pt solid #9a9a9a;border-top:0.50000025pt solid #9a9a9a;padding:5pt;vertical-align:top;">Likely to result in a significant impact to operations.</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+<p><strong>3. Investigating Alerts in Kibana</strong></p>
+<ol>
+  <li><strong>Access Alerts:</strong> Click the top-left hamburger menu → <strong>Security → Alerts</strong>. Ensure <strong>Status</strong> is filtered to open.&nbsp;</li>
+  <li><strong>Acknowledge the Alert:</strong> When you begin investigating an alert, change its status from Open to Acknowledged so teammates know it is being worked.&nbsp;</li>
+  <li><strong>Pivot to Raw Logs (Discover):</strong> Note the source.ip, destination.ip, host.name, and @timestamp from the alert details. Open <strong>Analytics → Discover</strong>, adjust the time picker in the top-right corner, and run a KQL query to inspect full Zeek (zeek.http, zeek.ssh, zeek.dns) or Suricata (suricata.eve) context.&nbsp;<ul>
+      <li><i>Example IP Pivot:</i> source.ip: 172.27.0.31 or destination.ip: 172.27.0.31&nbsp;</li>
+      <li><i>Example Protocol Filter:</i> event.dataset: zeek.ssh and not source.ip: 172.27.0.31&nbsp;</li>
+    </ul>
+  </li>
+  <li><strong>Determine Disposition:</strong>
+    <ul>
+      <li><strong>True Positive / Suspicious:</strong> Create an RTIR ticket in the client's queue and follow escalation playbooks.</li>
+      <li><strong>False Positive (Recurring Noise):</strong> Create an RTIR ticket in the <strong>Security Engineering</strong> queue requesting a Kibana rule exception (include the exact rule.name, data_stream.namespace, and target IP/domain).&nbsp;</li>
+    </ul>
+  </li>
+  <li><strong>Close Alert:</strong> Once ticketed or verified benign, mark the Kibana alert as Closed.&nbsp;</li>
+</ol>
+<p><strong>4. Creating &amp; Updating an RTIR Ticket</strong></p>
+<ol>
+  <li><strong>Initiate Ticket:</strong> Log into RTIR (ticketing.ortsoc.oregonstate.edu) and click <strong>Create new ticket</strong> in the top-right corner.&nbsp;</li>
+  <li><strong>Configure Basics (Top-Right Panel):</strong>
+    <ul>
+      <li><strong>Queue:</strong> Select the affected client's name (or Security Engineering if requesting a rule exception).&nbsp;</li>
+      <li><strong>Status:</strong> Leave as new while actively working on shift; change to open if handing off at shift end.&nbsp;</li>
+      <li><strong>Priority:</strong> Match the Severity Matrix (Low, Medium, High, Critical).&nbsp;</li>
+    </ul>
+  </li>
+  <li><strong>Set Requestors &amp; Subject:</strong>
+    <ul>
+      <li><strong>Requestors:</strong> Verify your email is listed; add any partner analysts working the ticket with you.&nbsp;</li>
+      <li><strong>Subject:</strong> Must follow the exact convention [Kibana Rule Name]-[MM.DD.YY].&nbsp;<ul>
+          <li><i>Example:</i> Attempted Information Leak-09.03.26&nbsp;</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><strong>Document the Investigation (Body):</strong> Include a concise timeline and all <strong>Who, What, When, How</strong> details (timestamps, source/dest IPs, ports, protocols, traffic direction, and links to external OSINT/AbuseIPDB checks). Attach relevant PCAPs or screenshots.&nbsp;</li>
+  <li><strong>Click "Create":</strong> To add follow-up analysis later, open the ticket, scroll to the bottom, select <strong>Comment</strong> (internal) or <strong>Reply</strong>, document updated severity/findings, and click <strong>Update Ticket</strong>.&nbsp;</li>
+</ol>
+<p><strong>5. Writing an After-Incident Response Report</strong></p>
+<p>For any substantial, resolved security incident, NSM analysts collaboratively draft an <strong>Incident Response Report</strong> to present during Friday's all-hands class debrief:</p>
+<ol>
+  <li><strong>Executive Summary:</strong> Write a non-technical, high-level overview of what happened and the final outcome for leadership and non-technical stakeholders.&nbsp;</li>
+  <li><strong>Detection &amp; Analysis:</strong> Detail how the alert was initially spotted, who served as Incident Lead, steps taken to confirm a true positive, and how it was escalated.&nbsp;</li>
+  <li><strong>Containment, Eradication, and Recovery:</strong> Explain the attack vector, when and how the client was notified, remediation steps recommended to the client, and verification that the threat was removed.&nbsp;</li>
+  <li><strong>Post-Incident Activity (Pre-Debrief Draft):</strong> Outline lessons learned, whether ORTSOC playbooks were followed, gaps in visibility, and how both ORTSOC and the client can prevent or detect similar incidents faster in the future. (This section is expanded live during Friday's class discussion.)&nbsp;</li>
+</ol>
+<p><strong>Wiki Integration Tips for Your Canva Drafts</strong></p>
+<ul>
+  <li><strong>Draft 2 (Educational Guide Page):</strong> Turn the <strong>KQL Query Examples</strong>, <strong>Daily Shift Checklist</strong>, and <strong>RTIR Subject Naming Convention</strong> into highlighted callout boxes, and embed screenshots from your <i>Kibana Orientation Walkthrough</i> (Space selection, Discover time picker, and Alert grouping).&nbsp;</li>
+  <li><strong>Draft 3 (SOC Analyst Resources Page):</strong> Feature the <strong>Event Categorization &amp; Severity Matrix</strong> as a quick-reference table alongside a clickable links block for Kibana, RTIR, and Nextcloud.</li>
+</ul>
