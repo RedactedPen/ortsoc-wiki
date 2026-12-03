@@ -1,0 +1,58 @@
+
+<!--
+title: assessment
+description: 
+published: true
+date: 2026-12-02T19:11:25.363Z
+tags: 
+editor: ckeditor
+dateCreated: 2026-12-02T19:11:25.363Z
+-->
+<h1><strong>Security Engineering&nbsp;</strong></h1>
+<h1>Summary</h1>
+<p>Security engineering is a rotation which focuses on building, configuring, and maintaining ORTSOC’s security infrastructure, on a hardware and software level.</p>
+<p>Specifically, in SE you will first learn about network taps and client sensors, and about individual computer parts (CPU, GPU, and so on) by examining a deconstructed client sensor. You will have to learn what each part does, and where they go on the motherboard. Next you will focus on Zeek and Suricata, which are a logging tool and an IDS (intrusion detection system) respectively. This includes configuring Suricata rule exceptions in Kibana, which generally requires answering tickets in the SE queue. These tickets are generally created by NSM (Network Security Monitoring), and often require an exception to be created to remove false positive alerts from Kibana. Potentially, you may interact with Suricata directly to create and configure specific signatures. Think of a signature as an individual criteria that can cause an alert, block a suspicious packet, and more.</p>
+<p>After each section, you will complete a verbal evaluation to gauge your learning on the topics covered. This may seem imposing at first, but these evaluations are low-pressure and focus more on having a general understanding than needing to know every single detail on a topic. Other than that, at the start, middle, and end of the rotation, you will complete a Canvas quiz which will hopefully demonstrate your learning over the course of the rotation.</p>
+<p>&nbsp;</p>
+<h1>Official Requirements</h1>
+<p>From the Student Manual</p>
+<ul>
+  <li>Maintain security systems</li>
+  <li>Monitor and improve ORTSOC operations</li>
+  <li>Identify and fix faulty or malfunctioning rules</li>
+  <li>Build and maintain client sensors</li>
+  <li>Apply patches and updates as part of regularly scheduled maintenance and urgent circumstances</li>
+  <li>Determine the integration for Client environments</li>
+  <li>Assist on staff-led projects</li>
+  <li>Demonstrate good written and verbal communication skills</li>
+</ul>
+<h1>Assigned Mentors</h1>
+<p>Jordan</p>
+<p>Julio</p>
+<p>Ryan</p>
+<h1>Tips and Advice</h1>
+<ul>
+  <li>Don’t worry too much about the first quiz. It is a pre-test, and you are not expected to know everything. Just read the documentation and make sure you learn more before the next quizzes.</li>
+  <li>When making rule exceptions, make them as specific as possible in order to ensure that only the intended traffic is blocked. If the ticket provides a specific IP and client, limit the exception to that IP and client only.</li>
+  <li>Most common fields used for exceptions: destination.ip, source.ip, related.ip (which checks if an IP is source OR destination), data.namespace, (focuses on a specific client) and rule.name.</li>
+  <li>Wildcards can be very helpful for rule exceptions, whether for disabling whole IP spaces, or entire rule categories which have been deemed benign. For example, rule.name MATCHES hello* will trigger on any rule starting with “hello”. Make sure to use “MATCHES”, not “IS” as the clause when using wildcards, as the latter is very inefficient and not recommended.</li>
+</ul>
+<h1>Resources/Links</h1>
+<h1>How-to's</h1>
+<h2>Resolve an SE Rule Exception Ticket</h2>
+<p>Description: Kibana rule exceptions are a straightforward way to tune which alerts which appear in Kibana and which are ignored. Most commonly, NSM students will find false positive alerts, and it is your responsibility to tune out those unhelpful alerts! NSM students who find such activity will be instructed to post it as a ticket to the SE queue in RTIR, ORTSOC’s ticketing system. Here’s the whole process from start to finish.</p>
+<ol>
+  <li>Log into RTIR with your ORTSOC username and password.</li>
+  <li>Open the Security Engineering queue from the list on the right side of the screen.</li>
+  <li>Examine the individual tickets and find one which is requesting an exception.</li>
+  <li>Log into Kibana.</li>
+  <li>Navigate to the “rules” section in the menu on the left side of the screen.</li>
+  <li>Use the search bar to find the relevant rule from the ticket. Hopefully it will be included in the ticket, but if you can’t find it, look up the specific alerts mentioned in the ticket. Once you have found one, click on the blue link at the top of the alert dialog to go to its attached rule.</li>
+  <li>Navigate to the “rule exceptions” section of the relevant rule</li>
+  <li>Make sure that an exception has not already been made for the rule. If it has, resolve the ticket in RTIR by clicking “Actions” → “Resolve” in the top right of the ticket menu.</li>
+  <li>Click on the blue “Create rule exception” button.</li>
+  <li>Using the information in the ticket, write out a rule exception targeting the problem. For example, this could mean targeting a specific IP or set of IPs on a specific client. From left to right, you have the field type (related.ip, rule.name, etc.), the clause (IS, IS NOT, MATCHES, etc.), and the target(s); the actual IP, rule, or whatever else you are targeting. If a rule needs multiple conditions, click AND or OR to add another depending on what is needed. Do not click “Create rule exception” yet.</li>
+  <li>Ask an SE mentor to examine your rule exception. Make any revisions if they suggest them.</li>
+  <li>If your exception is approved, first examine the checkbox at the bottom of the exception dialog. If enabled, this will retroactively resolve all existing alerts that would now be invalid thanks to your exception. Ask an SE (or even NSM, as they are often involved) mentor if this is needed. After checking (or not checking) the box, click “Create rule exception”.</li>
+  <li>Resolve the ticket in RTIR by clicking “Actions” → “Resolve” in the top right of the ticket menu.</li>
+</ol>
